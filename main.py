@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Best Excuse Wins — make.fun entry.
 
-Writes one killer line: the funniest excuse for missing a deadline,
-to /output/entry.txt (1-140 characters, a single sentence).
+Writes a single killer excuse line for missing a deadline to
+/output/entry.txt: one sentence, 110 characters, inside the 1-140 gate.
 
-The line escalates in three beats — an update, a restart, then the
-laptop itself apologising to the boss in Swedish — specific enough to
-sound real, absurd enough to earn the laugh.
+The joke lands in three beats — an update at 11:58, a restart at 11:59,
+then the laptop itself apologising to the boss in Swedish by midnight.
+Specific enough to sound real, absurd enough to earn the laugh.
 """
 
 import os
@@ -20,11 +20,16 @@ EXCUSE = (
 
 
 def write_entry(path: str) -> None:
-    """Write the excuse and verify the written bytes match it exactly."""
+    """Write the excuse, then read it back to prove it landed intact.
+
+    The read-back is the whole point: a silent truncation would still
+    look like a success without it.
+    """
     with open(path, "w", encoding="utf-8") as f:
         f.write(EXCUSE)
     with open(path, encoding="utf-8") as f:
-        assert f.read() == EXCUSE, "written entry differs from excuse"
+        written = f.read()
+    assert written == EXCUSE, "written entry differs from excuse"
 
 
 def main() -> None:
